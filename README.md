@@ -1,88 +1,75 @@
-![CultureConnect in stylised font as the app logo](https://github.com/JoravarSinghPunia/CultureConnect-Application/blob/main/assets/images/CultureConnectLogo.png)
+<p align="center">
+  <img src="assets/images/CultureConnectLogo.png" alt="CultureConnect" width="420">
+</p>
+
+A mobile app for finding, hosting and chatting about local cultural events, built for iOS and Android.
 
 <p align="center">
-  <a href="https://youtu.be/syxOqc9XhZ4">
-    <img src="https://img.youtube.com/vi/syxOqc9XhZ4/0.jpg" alt="Application Presentation">
+  <a href="https://youtu.be/Feo5sotBmDw">
+    <img src="https://img.youtube.com/vi/Feo5sotBmDw/hqdefault.jpg" alt="Watch the CultureConnect presentation on YouTube">
   </a>
 </p>
 
-Click the thumbnail above to watch the application presentation
+<p align="center"><a href="https://youtu.be/Feo5sotBmDw">Watch the presentation</a></p>
 
-CultureConnect is a community-focused hybrid application for iOS & Android. It provides a platform on which users can host culture-based events. 
+**Status:** a group project from February 2024. The original database is no longer running, so the video is the best way to see the app working.
 
-## Technology Stack: 
+## Features
 
-As a team, we wanted to push ourselves to learn new technologies and broaden our understanding of app development.
+- Sign up, sign in and edit your profile
+- Browse events and filter them by distance from your location or a postcode
+- See events on a map
+- Attend an event, or cancel if plans change
+- Host an event with a date, time, address and photo
+- See the events you're hosting or attending, and delete ones you host
+- Message event hosts in real time
 
-This app was built using: 
+## My part
 
+This was a team project. I mainly worked on the messaging:
+
+- The chat screen, which loads a conversation and shows new messages as they arrive
+- The inbox, which lists your conversations
+- The "Chat to Host" button, which reopens an existing conversation instead of starting a second one
+- The Supabase queries and realtime subscriptions behind them
+
+Teammates helped with the styling of these screens.
+
+I also worked on the first version of the sign in and sign up screens.
+
+## Built with
+
+- React Native, Expo and Expo Router
 - TypeScript
-- React Native
-- Supabase (Open-source alternative to Firebase)
-- MapView & Postcodes.io
-  
+- Supabase for the database, sign in, image storage and realtime messages
+- React Native Maps
+- [Postcodes.io](https://postcodes.io) to turn postcodes into map locations
 
-Features: 
+## Run it locally
 
-- Secure login / sign-up.
-- View and filter events based on current location/postcode.
-- Maps integration with interactive callout markers.
-- Ability to attend/cancel attendance to events.
-- A live messenger feature to talk to event hosts.
-- My events page where you can track events (hosted and attending).
-- Be able to host new events with calendar and time picker inputs.
-- Profile page with edit profile capabilities and a sign-out button.
+You need Node.js and an Android emulator or iOS simulator. The app uses Expo SDK 50, which is too old for the current Expo Go app on a phone.
 
-  
+```sh
+git clone https://github.com/WSarkhan/CultureConnect.git
+cd CultureConnect
+npm ci
+```
 
-## If you wish to explore this application yourself:
+Create a file named `.env` with the details of your own Supabase project:
 
+```sh
+EXPO_PUBLIC_SUPABASE_URL=your-project-url
+EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
 
-1. Clone the Repository
+Then start the app:
 
-  In the terminal on your device, cd into the directory where you wish to keep this repository, then,
-  
-  ```git clone https://github.com/JoravarSinghPunia/CultureConnect-Application.git```
-  
-  Or, if you have already forked this repo, copy the HTTPS link from the green 'Code' dropdown and replace the URL.
+```sh
+npm start
+```
 
-2. Install the necessary dependencies
+The database setup isn't in this repo yet, so a new Supabase project won't have the tables the app needs.
 
-  Before working with the repository, you're going to need to install npm to your newly downloaded repo by typing the following command into your terminal while inside the git repository
-  
-  ```npm install```
+## Team
 
-3. Access the database
-   
-  Create a folder named .env and insert the following:-
-  
-  EXPO_PUBLIC_SUPABASE_URL= *insert your Supabase url*
-  
-  EXPO_PUBLIC_SUPABASE_ANON_KEY=*insert your Supabase anon key* 
-
-  See [this](https://docs.expo.dev/guides/using-supabase/) for more information.
-  
-  NOTE: Make sure to add .env to your git ignore as env files usually contain sensitive information and should not be put in version control*
-    
-4. Set up your device
-
-  iOS emulator: Follow this [link](https://apps.apple.com/us/app/xcode/id497799835?mt=12) to install Xcode
-  
-  Android emulator: Follow this [link](https://developer.android.com/studio) to install Android Studio on Linux, Ubuntu or Windows 
-  
-  Expo Go app: Install the 'Expo Go' app on any mobile device to view directly. 
-
-
-5. Run app 
-   
-  Once you have cloned the repository and installed all of the necessary dependencies, you will need to deploy your app using the following command
-  
-  ```npm start```
-
-  Follow the terminal directions to view the app on an emulator of your choice, or scan the QR code on your mobile to open the Expo Go app.  
-
-
-
-
-
-
+Built by [JoravarSinghPunia](https://github.com/JoravarSinghPunia), [tjejack](https://github.com/tjejack), [karisan31](https://github.com/karisan31), [BillyLangdown](https://github.com/BillyLangdown) and [WSarkhan](https://github.com/WSarkhan). The original repo is [JoravarSinghPunia/CultureConnect-Application](https://github.com/JoravarSinghPunia/CultureConnect-Application).
